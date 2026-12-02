@@ -6,1156 +6,1026 @@
     <title>E-Sevai Portal | Integrated Citizen Services</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
     <style>
+        :root {
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --teal-600: #0d9488;
+            --teal-500: #14b8a6;
+            --amber-500: #f59e0b;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-600: #475569;
+            --slate-900: #0f172a;
+        }
         * {
             box-sizing: border-box;
         }
         body {
             margin: 0;
             padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #fdf6ec;
-            background-image: radial-gradient(#e8d5b7 1px, transparent 1px);
-            background-size: 20px 20px;
-            color: #2e2f2f;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
+            line-height: 1.5;
         }
         a {
             text-decoration: none;
             color: inherit;
         }
-        .container-1002 {
-            max-width: 1002px;
+        .container {
+            max-width: 1180px;
             margin: 0 auto;
+            padding: 0 20px;
             width: 100%;
         }
 
-        /* 1. Top Brand Header Banner */
-        .top-header-band {
-            background: linear-gradient(180deg, #ffcf40 0%, #f59e0b 45%, #d97706 100%);
-            position: relative;
-            border-bottom: 4px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        /* 1. Top Utility Bar */
+        .utility-bar {
+            background: var(--navy-900);
+            color: #cbd5e1;
+            font-size: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
         }
-        .top-header-band::after {
-            content: "";
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            right: 0;
-            height: 10px;
-            background: radial-gradient(circle at 10px 0, transparent 6px, #ffffff 6.5px);
-            background-size: 20px 10px;
-            z-index: 2;
-        }
-        .head-tbl {
+        .utility-inner {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            padding: 16px 14px;
-            min-height: 138px;
-        }
-        .header-emblem {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            background: #fff8e7;
-            border: 3px solid #7b0406;
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            flex-shrink: 0;
-            color: #7b0406;
-            font-weight: bold;
-            text-align: center;
-        }
-        .header-emblem i {
-            font-size: 38px;
-        }
-        .header-emblem span {
-            font-size: 10px;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-        }
-        .header-title-wrap {
-            text-align: center;
-            padding: 0 16px;
-        }
-        .header-title-ta {
-            font-size: 22px;
-            font-weight: 800;
-            color: #7b0406;
-            text-shadow: 1px 1px 0px rgba(255,255,255,0.7);
-            margin-bottom: 4px;
-        }
-        .header-title-en {
-            font-size: 26px;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 2px 2px 4px rgba(123, 4, 6, 0.85);
-            letter-spacing: 0.5px;
-            margin: 0;
-        }
-        .header-subtitle {
-            font-size: 12px;
-            font-weight: 700;
-            color: #4a0404;
-            margin-top: 4px;
-            letter-spacing: 0.4px;
-        }
-        .header-right-badge {
-            width: 112px;
-            height: 92px;
-            background: rgba(255, 255, 255, 0.9);
-            border: 2px solid #c74a02;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-            text-align: center;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.18);
-            flex-shrink: 0;
-        }
-        .header-right-badge i {
-            font-size: 28px;
-            color: #c74a02;
-        }
-        .header-right-badge .badge-txt {
-            font-size: 10px;
-            font-weight: 800;
-            color: #7b0406;
-            margin-top: 4px;
-            line-height: 1.2;
-        }
-
-        /* 2. Primary Navigation Bar */
-        .nav-band {
-            background: linear-gradient(180deg, #b22f30 0%, #7b0406 100%);
-            border-top: 3px solid #f59e0b;
-            border-bottom: 3px solid #f59e0b;
-            margin-top: 6px;
-        }
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            list-style: none;
-            margin: 0;
-            padding: 0;
             flex-wrap: wrap;
-        }
-        .nav-menu li {
-            border-right: 1px solid rgba(255,255,255,0.22);
-        }
-        .nav-menu li:last-child {
-            border-right: none;
-        }
-        .nav-menu li a {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 9px 13px;
-            color: #ffffff;
-            font-size: 11.5px;
-            font-weight: 700;
-            transition: background 0.2s;
-            white-space: nowrap;
-        }
-        .nav-menu li a:hover, .nav-menu li a.active-nav {
-            background: #c74a02;
-        }
-        .nav-auth-highlight {
-            background: #ea7633;
-        }
-
-        /* 3. Split Hero & Image Slider */
-        .hero-band {
-            background: linear-gradient(135deg, #4a0404 0%, #7b0406 50%, #3b0202 100%);
-            padding: 12px 0;
-        }
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 10px;
-            align-items: stretch;
-        }
-        .hero-left-card {
-            background: radial-gradient(circle at center, #ffcf40 0%, #ea7633 65%, #7b0406 100%);
-            border: 2px solid #f59e0b;
-            border-radius: 6px;
-            padding: 18px 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: #ffffff;
-            min-height: 310px;
-            box-shadow: inset 0 0 24px rgba(0,0,0,0.3);
-        }
-        .hero-left-card .civic-icon {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: #c74a02;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 42px;
-            margin-bottom: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-        .hero-left-card h2 {
-            margin: 0 0 6px 0;
-            font-size: 19px;
-            font-weight: 800;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
-        }
-        .hero-left-card p {
-            margin: 0 0 14px 0;
-            font-size: 12px;
-            color: #fff8e7;
-            line-height: 1.45;
-        }
-        .hero-cta-btn {
-            display: inline-block;
-            background: linear-gradient(180deg, #ff8d42 0%, #d3641d 100%);
-            color: #ffffff;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-        }
-        .hero-cta-btn:hover {
-            background: #b22f30;
-        }
-
-        /* Skitter-style Carousel */
-        .hero-slider {
-            position: relative;
-            border: 2px solid #f59e0b;
-            border-radius: 6px;
-            overflow: hidden;
-            min-height: 310px;
-            background: #1e1b18;
-        }
-        .slide {
-            display: none;
-            height: 310px;
-            padding: 28px 36px;
-            color: #ffffff;
-            position: relative;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .slide.active {
-            display: flex;
-            animation: fadeSlide 0.5s ease-in-out;
-        }
-        @keyframes fadeSlide {
-            from { opacity: 0.4; }
-            to { opacity: 1; }
-        }
-        .slide-1 { background: linear-gradient(120deg, #7b0406 0%, #c74a02 60%, #ea7633 100%); }
-        .slide-2 { background: linear-gradient(120deg, #1e3a8a 0%, #0284c7 65%, #38bdf8 100%); }
-        .slide-3 { background: linear-gradient(120deg, #064e3b 0%, #059669 65%, #34d399 100%); }
-        .slide-4 { background: linear-gradient(120deg, #78350f 0%, #d97706 65%, #fbbf24 100%); }
-        .slide-5 { background: linear-gradient(120deg, #4c1d95 0%, #7c3aed 65%, #a78bfa 100%); }
-
-        .slide-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.45);
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 700;
-            width: fit-content;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-        .slide h3 {
-            margin: 0 0 10px 0;
-            font-size: 25px;
-            font-weight: 800;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
-        }
-        .slide p {
-            margin: 0 0 18px 0;
-            font-size: 14px;
-            max-width: 520px;
-            line-height: 1.5;
-            color: #f8fafc;
-        }
-        .slider-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.5);
-            color: #ffffff;
-            border: 1px solid rgba(255,255,255,0.4);
-            width: 32px;
-            height: 36px;
-            cursor: pointer;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 3;
-        }
-        .slider-arrow:hover {
-            background: #c74a02;
-        }
-        .slider-prev { left: 8px; }
-        .slider-next { right: 8px; }
-        .slider-dots {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 6px;
-            z-index: 3;
-        }
-        .slider-dot {
-            width: 22px;
-            height: 22px;
-            background: rgba(0,0,0,0.65);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            border: 1px solid #ffffff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .slider-dot.active {
-            background: #ea7633;
-            border-color: #ffcf40;
-        }
-
-        /* 4. Flash News Marquee Ticker */
-        .ticker-band {
-            background: #ea7633;
-            border-bottom: 2px solid #c74a02;
-            height: 32px;
-            display: flex;
-            align-items: center;
-        }
-        .ticker-inner {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .flash-badge {
-            background: #ffeb3b;
-            color: #7b0406;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 3px;
-            white-space: nowrap;
-            text-transform: uppercase;
-        }
-        .ticker-marquee {
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 700;
-            flex: 1;
-        }
-
-        /* 5. Main 4-Column Service & Info Grid */
-        .main-content {
-            padding: 14px 0 24px 0;
-        }
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-        .tile-stack {
-            display: flex;
-            flex-direction: column;
             gap: 8px;
         }
-        .promo-tile {
-            background: linear-gradient(180deg, #ff8d42 0%, #d3641d 100%);
-            color: #ffffff;
-            border-radius: 4px;
-            padding: 10px 12px;
+        .utility-left {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #b54d0c;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: transform 0.15s;
+            gap: 16px;
         }
-        .promo-tile:hover {
-            transform: translateY(-1px);
-            background: linear-gradient(180deg, #b22f30 0%, #7b0406 100%);
+        .utility-left span i {
+            color: var(--teal-500);
+            margin-right: 4px;
         }
-        .promo-tile.maroon-tile {
-            background: linear-gradient(180deg, #b22f30 0%, #7b0406 100%);
-            border-color: #5c0204;
-        }
-        .promo-tile-sub {
-            background: #fff3e6;
-            color: #7b0406;
-            border: 1px solid #ea7633;
-            border-radius: 4px;
-            padding: 7px 10px;
-            font-size: 11.5px;
-            font-weight: 700;
+        .utility-right {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 14px;
         }
-        .promo-tile-sub:hover {
-            background: #ea7633;
+        .utility-right a:hover {
             color: #ffffff;
         }
 
-        /* Service Category Cards */
-        .service-block {
-            border: 1px solid #d9b99b;
-            border-radius: 4px;
-            background: #f7e4d9;
+        /* 2. Sticky Modern Navbar */
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--slate-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+        .nav-inner {
             display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
         }
-        .block-hd {
-            background: #c74a02;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--blue-600), var(--teal-600));
             color: #ffffff;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 8px 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-        .block-banner {
-            height: 62px;
-            background: linear-gradient(90deg, #7b0406 0%, #ea7633 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffeb3b;
-            font-size: 26px;
-            border-bottom: 2px solid #c74a02;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
         }
-        .block-body {
-            padding: 10px 12px;
-            flex: 1;
+        .brand-text h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy-900);
+            letter-spacing: -0.3px;
+        }
+        .brand-text span {
+            font-size: 11px;
+            color: var(--slate-600);
+            font-weight: 600;
+            display: block;
+        }
+        .nav-links {
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .block-list {
+            align-items: center;
+            gap: 24px;
             list-style: none;
             margin: 0;
             padding: 0;
         }
-        .block-list li {
-            font-size: 12px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e0c3ae;
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--slate-600);
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--blue-600);
+        }
+        .nav-actions {
             display: flex;
             align-items: center;
-            gap: 6px;
-            color: #2e2f2f;
+            gap: 10px;
         }
-        .block-list li:last-child {
-            border-bottom: none;
-        }
-        .block-list li i {
-            color: #c74a02;
-            font-size: 11px;
-        }
-        .block-list li a:hover {
-            color: #7b0406;
-            text-decoration: underline;
-        }
-        .more-link {
-            text-align: right;
-            font-size: 11px;
-            font-weight: 700;
-            color: #c74a02;
-            margin-top: 6px;
-            display: block;
-        }
-
-        /* Live Updates & Schedule Widgets (Col 4) */
-        .widget-box {
-            border: 1px solid #c74a02;
-            border-radius: 4px;
-            background: #fffaf3;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .widget-hd {
-            background: #7b0406;
-            color: #ffffff;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 8px;
-            text-transform: uppercase;
-        }
-        .widget-body {
-            padding: 12px;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-        .metric-highlight {
-            font-size: 20px;
-            font-weight: 800;
-            color: #c74a02;
-            margin: 6px 0;
-        }
-        .schedule-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-            border-bottom: 1px dotted #d9b99b;
-            font-size: 11.5px;
-        }
-        .schedule-time {
-            font-weight: 700;
-            color: #7b0406;
-        }
-
-        /* 6. Tabbed Updates / Notifications / Tenders Table */
-        .tabs-container {
-            margin-top: 8px;
-        }
-        .tab-buttons {
-            display: flex;
-            gap: 4px;
-        }
-        .tab-btn {
-            padding: 9px 18px;
-            font-family: Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid #575757;
-            border-bottom: none;
-            border-radius: 6px 6px 0 0;
-            cursor: pointer;
-            background: #ea7633;
-            color: #ffffff;
-        }
-        .tab-btn.active {
-            background: linear-gradient(180deg, #b22f30 0%, #7b0406 100%);
-            color: #ffffff;
-        }
-        .tab-panel {
-            display: none;
-            border: 1px solid #575757;
-            background: #ffffff;
-            max-height: 230px;
-            overflow-y: auto;
-        }
-        .tab-panel.active {
-            display: block;
-        }
-        .updates-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-family: Verdana, sans-serif;
-            font-size: 12px;
-        }
-        .updates-table th {
-            background: #e5874f;
-            color: #000000;
-            padding: 8px 10px;
-            border: 1px solid #575757;
-            text-align: left;
-            position: sticky;
-            top: 0;
-        }
-        .updates-table td {
-            padding: 7px 10px;
-            border: 1px solid #cbd5e1;
-            color: #2e2f2f;
-        }
-        .updates-table tr:nth-child(even) {
-            background: #fff8f0;
-        }
-        .view-pdf-btn {
-            color: #b22f30;
-            font-weight: 700;
-        }
-        .view-pdf-btn:hover {
-            text-decoration: underline;
-        }
-
-        /* 7. Full-Bleed Multi-Column Footer */
-        .foot-bg {
-            background: linear-gradient(180deg, #ea7633 0%, #d3641d 100%);
-            color: #000000;
-            padding: 24px 0 16px 0;
-            border-top: 4px solid #7b0406;
-        }
-        .footer-top-grid {
-            display: grid;
-            grid-template-columns: 72% 28%;
-            gap: 20px;
-            padding-bottom: 16px;
-        }
-        .footer-heading {
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            margin: 0 0 10px 0;
-            padding-bottom: 4px;
-            border-bottom: 2px solid #ffffff;
-            display: inline-block;
-        }
-        .footer-links-2col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px 20px;
-        }
-        .footer-link {
-            font-size: 12px;
+        .btn-outline {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1.5px solid var(--slate-200);
+            font-size: 13.5px;
             font-weight: 600;
-            padding: 3px 5px;
+            color: var(--navy-900);
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: var(--blue-600);
+            color: var(--blue-600);
+        }
+        .btn-primary {
+            padding: 9px 18px;
+            border-radius: 8px;
+            background: var(--blue-600);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            border-radius: 3px;
         }
-        .footer-link:hover {
-            background: #da5602;
+        .btn-primary:hover {
+            background: var(--blue-700);
+        }
+
+        /* 3. Modern Asymmetric Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
             color: #ffffff;
+            padding: 56px 0 76px 0;
+            position: relative;
+            overflow: hidden;
         }
-        .footer-mid-row {
-            border-top: 1px solid #f7cbaa;
-            padding: 12px 0;
-            display: flex;
-            justify-content: space-between;
-            font-size: 11.5px;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(20, 184, 166, 0.18);
+            border: 1px solid rgba(20, 184, 166, 0.45);
+            color: #5eead4;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
             font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.18;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.5px;
+        }
+        .hero-desc {
+            font-size: 15.5px;
+            color: #cbd5e1;
+            margin: 0 0 24px 0;
+            max-width: 560px;
+        }
+        .hero-search-box {
+            display: flex;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 520px;
+            margin-bottom: 22px;
+        }
+        .hero-search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: var(--slate-900);
+            border-radius: 6px;
+        }
+        .hero-cta-row {
+            display: flex;
+            gap: 12px;
             flex-wrap: wrap;
+        }
+        .btn-teal {
+            background: var(--teal-600);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
             gap: 8px;
         }
-        .footer-bottom-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            padding-top: 6px;
+        .btn-teal:hover {
+            background: #0f766e;
         }
-        .visitor-pill {
-            background: #ffffff;
-            color: #7b0406;
-            padding: 4px 12px;
+        .btn-glass {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.28);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-glass:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Right Interactive Slider Card */
+        .hero-card-slider {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            min-height: 270px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hero-slide {
+            display: none;
+        }
+        .hero-slide.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-icon {
+            width: 48px;
+            height: 48px;
             border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #5eead4;
+            margin-bottom: 14px;
+        }
+        .hero-slide h3 {
+            margin: 0 0 8px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .hero-slide p {
+            margin: 0 0 18px 0;
+            font-size: 13.5px;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+        .slide-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+        .slide-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .dot-btn {
+            width: 24px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.28);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .dot-btn.active {
+            background: var(--teal-500);
+            width: 36px;
+        }
+        .arrow-group {
+            display: flex;
+            gap: 6px;
+        }
+        .arrow-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .arrow-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* 4. Overlapping Stats Strip */
+        .stats-strip {
+            margin-top: -38px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 42px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: var(--blue-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .stat-card:nth-child(2) .stat-icon { background: #f0fdfa; color: var(--teal-600); }
+        .stat-card:nth-child(3) .stat-icon { background: #fffbeb; color: var(--amber-500); }
+        .stat-card:nth-child(4) .stat-icon { background: #f5f3ff; color: #7c3aed; }
+        .stat-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy-900);
+            line-height: 1.2;
+        }
+        .stat-lbl {
+            font-size: 12px;
+            color: var(--slate-600);
+            font-weight: 500;
+        }
+
+        /* 5. Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 22px;
+        }
+        .section-header h2 {
+            margin: 0 0 4px 0;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy-900);
+        }
+        .section-header p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--slate-600);
+        }
+
+        /* 6. 3-Column Service Directory */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+        .service-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-top: 4px solid var(--blue-600);
+            border-radius: 12px;
+            padding: 22px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:nth-child(even) {
+            border-top-color: var(--teal-600);
+        }
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+        .service-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .service-card-head i {
+            font-size: 22px;
+            color: var(--blue-600);
+            background: #eff6ff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .service-card:nth-child(even) .service-card-head i {
+            color: var(--teal-600);
+            background: #f0fdfa;
+        }
+        .service-card-head h3 {
+            margin: 0;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+        .service-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .service-list li {
+            padding: 7px 0;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        .service-list a {
+            color: var(--slate-600);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        .service-list a:hover {
+            color: var(--blue-600);
+        }
+
+        /* 7. Two-Column Updates & Schedule Section */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 24px;
+            margin-bottom: 52px;
+        }
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .tab-bar {
+            display: flex;
+            background: var(--slate-100);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 6px 8px 0 8px;
+            gap: 6px;
+        }
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--slate-600);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--blue-600);
+            border: 1px solid var(--slate-200);
+            border-bottom-color: #ffffff;
+            margin-bottom: -1px;
+        }
+        .tab-content {
+            display: none;
+            padding: 18px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .notice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--slate-100);
+            gap: 12px;
+        }
+        .notice-item:last-child {
+            border-bottom: none;
+        }
+        .notice-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy-900);
+            margin-bottom: 3px;
+        }
+        .notice-date {
+            font-size: 12px;
+            color: var(--slate-600);
+        }
+        .notice-tag {
             font-size: 11.5px;
             font-weight: 700;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: var(--blue-600);
+            white-space: nowrap;
         }
 
-        /* Floating Feedback Tab & Scroll-To-Top */
-        .floating-feedback {
-            position: fixed;
-            right: 0;
-            top: 45%;
-            background: #c74a02;
-            color: #ffffff;
-            padding: 12px 7px;
-            border-radius: 10px 0 0 10px;
-            font-size: 12px;
+        .schedule-card {
+            padding: 22px;
+        }
+        .schedule-card h3 {
+            margin: 0 0 14px 0;
+            font-size: 17px;
             font-weight: 700;
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-            cursor: pointer;
-            box-shadow: -2px 2px 8px rgba(0,0,0,0.25);
-            z-index: 999;
-        }
-        .floating-feedback:hover {
-            background: #7b0406;
-        }
-        .scroll-top-btn {
-            position: fixed;
-            right: 18px;
-            bottom: 18px;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #7b0406;
-            color: #ffffff;
-            border: 2px solid #ffcf40;
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 18px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-            z-index: 999;
+            gap: 8px;
+        }
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: var(--slate-50);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            border-left: 3px solid var(--teal-600);
+        }
+        .schedule-time {
+            font-weight: 700;
+            color: var(--navy-900);
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 900px) {
-            .hero-grid { grid-template-columns: 1fr; }
-            .grid-4 { grid-template-columns: repeat(2, 1fr); }
-            .footer-top-grid { grid-template-columns: 1fr; }
-            .head-tbl { flex-direction: column; gap: 10px; text-align: center; }
+        /* 8. Modern Dark Footer */
+        .footer {
+            background: var(--navy-900);
+            color: #cbd5e1;
+            padding: 44px 0 22px 0;
         }
-        @media (max-width: 560px) {
-            .grid-4 { grid-template-columns: 1fr; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer h4 {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0 0 14px 0;
+        }
+        .footer p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin: 0 0 12px 0;
+        }
+        .footer-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-links a:hover {
+            color: var(--teal-500);
+        }
+        .footer-bottom {
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid, .split-section, .footer-grid { grid-template-columns: 1fr; }
+            .stats-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 580px) {
+            .stats-grid, .services-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 28px; }
         }
     </style>
 </head>
 <body>
 
-<!-- 1. Top Brand Header Banner -->
-<header class="top-header-band">
-    <div class="container-1002 head-tbl">
-        <div class="header-emblem">
-            <i class="bi bi-bank2"></i>
-            <span>GOVT. PORTAL</span>
+<!-- 1. Top Utility Bar -->
+<div class="utility-bar">
+    <div class="container utility-inner">
+        <div class="utility-left">
+            <span><i class="bi bi-telephone-fill"></i> Toll-Free Helpline: <strong>1800-425-1333</strong></span>
+            <span><i class="bi bi-clock-fill"></i> Mon - Sat: 09:30 AM - 06:00 PM</span>
         </div>
-
-        <div class="header-title-wrap">
-            <div class="header-title-ta">தமிழ்நாடு மின்-சேவை மையம்</div>
-            <h1 class="header-title-en">E-SEVAI CITIZEN SERVICES PORTAL</h1>
-            <div class="header-subtitle">Integrated User Onboarding, Job Orders &amp; Master Configuration</div>
-        </div>
-
-        <div class="header-right-badge">
-            <i class="bi bi-shield-check"></i>
-            <div class="badge-txt">DIGITAL<br/>CITIZEN<br/>SERVICES</div>
+        <div class="utility-right">
+            <a href="${createLink(controller: 'home', action: 'about')}">About Portal</a>
+            <a href="${createLink(controller: 'home', action: 'contact')}">Help &amp; Support</a>
         </div>
     </div>
-</header>
+</div>
 
-<!-- 2. Primary Navigation Bar -->
-<nav class="nav-band">
-    <div class="container-1002">
-        <ul class="nav-menu">
-            <li><a href="${createLink(uri: '/')}" class="active-nav"><i class="bi bi-house-fill"></i> Home</a></li>
-            <li><a href="#services-section">Citizen Services</a></li>
-            <li><a href="#services-section">Certificates</a></li>
-            <li><a href="#updates-section">Online Applications</a></li>
-            <li><a href="#updates-section">Status Tracking</a></li>
-            <li><a href="${createLink(controller: 'user', action: 'register')}">Shop Registration</a></li>
+<!-- 2. Sticky Modern Navbar -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a href="${createLink(uri: '/')}" class="brand">
+            <div class="brand-icon"><i class="bi bi-globe2"></i></div>
+            <div class="brand-text">
+                <h1>E-Sevai Portal</h1>
+                <span>Integrated Citizen Services</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="${createLink(uri: '/')}" class="active">Home</a></li>
+            <li><a href="#services">Citizen Services</a></li>
+            <li><a href="#updates">Circulars &amp; Updates</a></li>
+            <li><a href="${createLink(controller: 'user', action: 'register')}">Shop Onboarding</a></li>
+        </ul>
+
+        <div class="nav-actions">
             <g:if test="${loggedInUser}">
-                <li><a href="${createLink(controller: 'home', action: 'dashboard')}" class="nav-auth-highlight"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
-                <li><a href="${createLink(controller: 'auth', action: 'logout')}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                <a href="${createLink(controller: 'home', action: 'dashboard')}" class="btn-primary">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a href="${createLink(controller: 'auth', action: 'logout')}" class="btn-outline">Logout</a>
             </g:if>
             <g:else>
-                <li><a href="${createLink(controller: 'auth', action: 'login')}" class="nav-auth-highlight"><i class="bi bi-box-arrow-in-right"></i> Login</a></li>
-                <li><a href="${createLink(controller: 'user', action: 'register')}"><i class="bi bi-person-plus"></i> Register</a></li>
+                <a href="${createLink(controller: 'auth', action: 'login')}" class="btn-outline">Portal Login</a>
+                <a href="${createLink(controller: 'user', action: 'register')}" class="btn-primary">
+                    <i class="bi bi-shop"></i> Register Shop
+                </a>
             </g:else>
-        </ul>
+        </div>
     </div>
 </nav>
 
-<!-- 3. Split Hero & Image Slider -->
-<section class="hero-band">
-    <div class="container-1002 hero-grid">
-        <!-- Left Static Anchor -->
-        <div class="hero-left-card">
-            <div class="civic-icon">
-                <i class="bi bi-building-check"></i>
+<!-- 3. Asymmetric Modern Hero Section -->
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div>
+            <div class="hero-badge">
+                <i class="bi bi-shield-check"></i> Official Citizen Services &amp; Center Management
             </div>
-            <h2>E-Sevai Maiyam</h2>
-            <p>One-stop digital gateway for citizen certificates, welfare schemes, land records, and authorized shop operations.</p>
-            <g:if test="${loggedInUser}">
-                <a href="${createLink(controller: 'home', action: 'dashboard')}" class="hero-cta-btn">Go to Dashboard &raquo;</a>
-            </g:if>
-            <g:else>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="hero-cta-btn">Portal Login &raquo;</a>
-            </g:else>
+            <h2 class="hero-title">Fast, Transparent Digital Services for Every Citizen</h2>
+            <p class="hero-desc">
+                Access revenue certificates, welfare schemes, land records, and utility payments through authorized E-Sevai Maiyam centers.
+            </p>
+
+            <form action="${createLink(controller: 'auth', action: 'login')}" method="GET" class="hero-search-box">
+                <input type="text" placeholder="Enter Application ID or Certificate Number to track..." />
+                <button type="submit" class="btn-primary">
+                    <i class="bi bi-search"></i> Track
+                </button>
+            </form>
+
+            <div class="hero-cta-row">
+                <a href="${createLink(controller: 'user', action: 'register')}" class="btn-teal">
+                    <i class="bi bi-plus-circle"></i> New Shop Registration
+                </a>
+                <a href="${createLink(controller: 'auth', action: 'login')}" class="btn-glass">
+                    <i class="bi bi-person-badge"></i> Owner / Employee Login
+                </a>
+            </div>
         </div>
 
-        <!-- Right Interactive Carousel -->
-        <div class="hero-slider" id="heroSlider">
-            <div class="slide slide-1 active">
-                <span class="slide-tag">Section 1 &bull; Shop Onboarding</span>
-                <h3>Authorized E-Sevai Shop Registration</h3>
-                <p>Register your E-Sevai Maiyam center online, verify via email OTP, and get instant Admin approval to start citizen services.</p>
-                <a href="${createLink(controller: 'user', action: 'register')}" class="hero-cta-btn" style="width: fit-content;">Register Shop Now &raquo;</a>
+        <!-- Right Interactive Feature Slider -->
+        <div class="hero-card-slider" id="heroSlider">
+            <div class="hero-slide active">
+                <div class="slide-icon"><i class="bi bi-shop-window"></i></div>
+                <h3>1. Shop Onboarding &amp; Approval</h3>
+                <p>E-Sevai shop owners can register online, verify via 6-digit email OTP, select a subscription plan, and receive instant Admin approval.</p>
+                <a href="${createLink(controller: 'user', action: 'register')}" style="color: #5eead4; font-weight: 600; font-size: 13.5px;">Start Registration &rarr;</a>
             </div>
-            <div class="slide slide-2">
-                <span class="slide-tag">Section 2 &bull; Revenue Services</span>
-                <h3>Instant Revenue &amp; Community Certificates</h3>
-                <p>Apply for Income, Community, Nativity, and First Graduate certificates with real-time SLA tracking and digital signatures.</p>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="hero-cta-btn" style="width: fit-content;">Start Work &raquo;</a>
+            <div class="hero-slide">
+                <div class="slide-icon"><i class="bi bi-people"></i></div>
+                <h3>2. Shop Owner &amp; Staff Roles</h3>
+                <p>Dedicated role-based access for Portal Administrators, E-Sevai Shop Owners, and Counter Employees to execute daily job orders.</p>
+                <a href="${createLink(controller: 'auth', action: 'login')}" style="color: #5eead4; font-weight: 600; font-size: 13.5px;">Sign In to Workspace &rarr;</a>
             </div>
-            <div class="slide slide-3">
-                <span class="slide-tag">Section 3 &bull; Staff Delegation</span>
-                <h3>Shop Owner &amp; Employee Access Control</h3>
-                <p>Shop owners can onboard counter staff (Employees) to process job orders, record payments, and close citizen requests.</p>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="hero-cta-btn" style="width: fit-content;">Operator Login &raquo;</a>
-            </div>
-            <div class="slide slide-4">
-                <span class="slide-tag">Payments &amp; GST</span>
-                <h3>Unified Payment &amp; Reconciliation</h3>
-                <p>Transparent fee calculation with automated GST/Tax mapping, UPI/Cash/Bank receipt generation, and daily reports.</p>
-                <a href="#updates-section" class="hero-cta-btn" style="width: fit-content;">View Circulars &raquo;</a>
-            </div>
-            <div class="slide slide-5">
-                <span class="slide-tag">Security &amp; 2FA</span>
-                <h3>OTP Verification &amp; Audit Compliance</h3>
-                <p>Protected by PBKDF2 password hashing, 5-minute inactivity timeout, and complete login &amp; activity audit trails.</p>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="hero-cta-btn" style="width: fit-content;">Secure Sign In &raquo;</a>
+            <div class="hero-slide">
+                <div class="slide-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>3. Enterprise Security &amp; 2FA</h3>
+                <p>Protected with PBKDF2 password hashing, 5-minute inactivity session timeout, and real-time login &amp; activity audit trails.</p>
+                <a href="${createLink(controller: 'auth', action: 'login')}" style="color: #5eead4; font-weight: 600; font-size: 13.5px;">Secure Login &rarr;</a>
             </div>
 
-            <button class="slider-arrow slider-prev" onclick="changeSlide(-1)" aria-label="Previous slide">&#10094;</button>
-            <button class="slider-arrow slider-next" onclick="changeSlide(1)" aria-label="Next slide">&#10095;</button>
-
-            <div class="slider-dots">
-                <button class="slider-dot active" onclick="goToSlide(0)">1</button>
-                <button class="slider-dot" onclick="goToSlide(1)">2</button>
-                <button class="slider-dot" onclick="goToSlide(2)">3</button>
-                <button class="slider-dot" onclick="goToSlide(3)">4</button>
-                <button class="slider-dot" onclick="goToSlide(4)">5</button>
+            <div class="slide-controls">
+                <div class="slide-dots">
+                    <button class="dot-btn active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+                    <button class="dot-btn" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+                    <button class="dot-btn" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+                </div>
+                <div class="arrow-group">
+                    <button class="arrow-btn" onclick="changeSlide(-1)" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+                    <button class="arrow-btn" onclick="changeSlide(1)" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 4. Flash News Marquee Ticker -->
-<div class="ticker-band">
-    <div class="container-1002 ticker-inner">
-        <span class="flash-badge">Flash News</span>
-        <marquee class="ticker-marquee" behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
-            Welcome to E-Sevai Citizen Services Portal &nbsp;|&nbsp; New E-Sevai Shop Onboarding &amp; Subscription registrations are open! &nbsp;|&nbsp; Toll-Free Helpline: 1800-425-1333 (24x7 Support) &nbsp;|&nbsp; Please verify your OTP within 10 minutes during account activation.
-        </marquee>
-    </div>
-</div>
-
-<!-- 5. Main 4-Column Service & Info Grid -->
-<main class="container-1002 main-content" id="services-section">
-
-    <!-- Row 1: Quick-Action Banner Tiles -->
-    <div class="grid-4">
-        <div class="tile-stack">
-            <a href="${createLink(controller: 'auth', action: 'login')}" class="promo-tile maroon-tile">
-                <span><i class="bi bi-pencil-square"></i> Apply Online</span>
-                <span>&raquo;</span>
-            </a>
-            <div class="promo-tile">
-                <span><i class="bi bi-headset"></i> 24/7 Helpline: 1800-425-1333</span>
+<!-- 4. Overlapping Stats Strip -->
+<section class="stats-strip">
+    <div class="container stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-building-check"></i></div>
+            <div>
+                <div class="stat-val">12,450+</div>
+                <div class="stat-lbl">Active E-Sevai Centers</div>
             </div>
         </div>
-
-        <div class="tile-stack">
-            <a href="${createLink(controller: 'auth', action: 'login')}" class="promo-tile">
-                <span><i class="bi bi-search"></i> Track Application</span>
-                <span>&raquo;</span>
-            </a>
-            <a href="${createLink(controller: 'auth', action: 'login')}" class="promo-tile-sub">
-                <span>Verify Certificate</span>
-                <span>&raquo;</span>
-            </a>
-        </div>
-
-        <div class="tile-stack">
-            <a href="${createLink(controller: 'user', action: 'register')}" class="promo-tile-sub">
-                <span><i class="bi bi-shop"></i> Locate e-Sevai Centre</span>
-                <span>&raquo;</span>
-            </a>
-            <a href="${createLink(controller: 'user', action: 'register')}" class="promo-tile-sub">
-                <span><i class="bi bi-person-badge"></i> New Shop Onboarding</span>
-                <span>&raquo;</span>
-            </a>
-            <a href="${createLink(controller: 'auth', action: 'login')}" class="promo-tile-sub">
-                <span><i class="bi bi-key"></i> Operator / Staff Login</span>
-                <span>&raquo;</span>
-            </a>
-        </div>
-
-        <div class="tile-stack">
-            <a href="${createLink(controller: 'auth', action: 'login')}" class="promo-tile maroon-tile">
-                <span><i class="bi bi-shield-lock"></i> Admin Approval Desk</span>
-                <span>&raquo;</span>
-            </a>
-            <a href="#updates-section" class="promo-tile">
-                <span><i class="bi bi-file-earmark-pdf"></i> G.O.s &amp; Circulars</span>
-                <span>&raquo;</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Row 2: Core Service Category Cards + Live Portal Updates -->
-    <div class="grid-4">
-        <div class="service-block">
-            <div class="block-hd">Revenue Certificates</div>
-            <div class="block-banner"><i class="bi bi-file-earmark-text"></i></div>
-            <div class="block-body">
-                <ul class="block-list">
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Community Certificate</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Income Certificate</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Nativity Certificate</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">First Graduate Certificate</a></li>
-                </ul>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="more-link">more...</a>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-file-earmark-check"></i></div>
+            <div>
+                <div class="stat-val">45+</div>
+                <div class="stat-lbl">Online Citizen Services</div>
             </div>
         </div>
-
-        <div class="service-block">
-            <div class="block-hd">Welfare Schemes</div>
-            <div class="block-banner"><i class="bi bi-people-fill"></i></div>
-            <div class="block-body">
-                <ul class="block-list">
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Old Age Pension (OAP)</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Marriage Assistance</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Destitute Widow Pension</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Differently Abled Aid</a></li>
-                </ul>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="more-link">more...</a>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-lightning-charge"></i></div>
+            <div>
+                <div class="stat-val">99.8%</div>
+                <div class="stat-lbl">Portal Availability</div>
             </div>
         </div>
-
-        <div class="service-block">
-            <div class="block-hd">Utility &amp; Bill Payments</div>
-            <div class="block-banner"><i class="bi bi-credit-card-2-front"></i></div>
-            <div class="block-body">
-                <ul class="block-list">
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">TNEB Electricity Bill</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Metro Water &amp; Property Tax</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Traffic E-Challan Payment</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">FASTag &amp; Municipal Fees</a></li>
-                </ul>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="more-link">more...</a>
-            </div>
-        </div>
-
-        <!-- Col 4: Live Portal Updates -->
-        <div class="widget-box">
-            <div class="widget-hd">E-Sevai Live Updates</div>
-            <div class="widget-body">
-                <div><strong>Portal Status:</strong> <span style="color: #16a34a; font-weight: 700;">&bull; Online</span></div>
-                <div class="metric-highlight">12,450+</div>
-                <div style="font-size: 11.5px; color: #585858; margin-bottom: 8px;">Active E-Sevai Maiyam Centers</div>
-                <hr style="border: none; border-top: 1px dashed #d9b99b; margin: 8px 0;"/>
-                <div style="font-size: 11.5px; color: #7b0406;">
-                    <i class="bi bi-info-circle-fill"></i> <strong>Advisory:</strong> Shop owners must complete OTP verification before Admin approval.
-                </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-headset"></i></div>
+            <div>
+                <div class="stat-val">24x7</div>
+                <div class="stat-lbl">Helpdesk Support</div>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Row 3: Secondary Category Cards + Daily Schedule -->
-    <div class="grid-4">
-        <div class="service-block">
-            <div class="block-hd">Land Records</div>
-            <div class="block-banner"><i class="bi bi-map"></i></div>
-            <div class="block-body">
-                <ul class="block-list">
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Patta / Chitta Extract</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">FMB Sketch Download</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Patta Transfer Application</a></li>
-                </ul>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="more-link">more...</a>
-            </div>
+<!-- 5. 3-Column Service Directory -->
+<section class="container" id="services">
+    <div class="section-header">
+        <div>
+            <h2>Citizen Service Categories</h2>
+            <p>Select a category below or log in to initiate a new service job order</p>
         </div>
-
-        <div class="service-block">
-            <div class="block-hd">Civil Supplies / Ration</div>
-            <div class="block-banner"><i class="bi bi-card-checklist"></i></div>
-            <div class="block-body">
-                <ul class="block-list">
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">New Smart Ration Card</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Add / Remove Family Member</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Address Change Request</a></li>
-                </ul>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="more-link">more...</a>
-            </div>
-        </div>
-
-        <div class="service-block">
-            <div class="block-hd">Licenses &amp; Permits</div>
-            <div class="block-banner"><i class="bi bi-award"></i></div>
-            <div class="block-body">
-                <ul class="block-list">
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">MSME / Udyam Registration</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">FSSAI Food License</a></li>
-                    <li><i class="bi bi-caret-right-fill"></i> <a href="${createLink(controller: 'auth', action: 'login')}">Trade &amp; Shop Act License</a></li>
-                </ul>
-                <a href="${createLink(controller: 'auth', action: 'login')}" class="more-link">more...</a>
-            </div>
-        </div>
-
-        <!-- Col 4: Counter / Camp Schedule -->
-        <div class="widget-box">
-            <div class="widget-hd">Counter Schedules</div>
-            <div class="widget-body">
-                <div class="schedule-row">
-                    <span class="schedule-time">09:30 AM</span>
-                    <span>Center Opening &amp; Sync</span>
-                </div>
-                <div class="schedule-row">
-                    <span class="schedule-time">10:00 AM</span>
-                    <span>Certificate Filing</span>
-                </div>
-                <div class="schedule-row">
-                    <span class="schedule-time">02:00 PM</span>
-                    <span>Welfare &amp; Land Camp</span>
-                </div>
-                <div class="schedule-row">
-                    <span class="schedule-time">05:30 PM</span>
-                    <span>Payment Reconciliation</span>
-                </div>
-            </div>
-        </div>
+        <a href="${createLink(controller: 'auth', action: 'login')}" class="btn-outline">View All Services &rarr;</a>
     </div>
 
-    <!-- 6. Full-Width Tabbed Updates / Notifications / Tenders Table -->
-    <section class="tabs-container" id="updates-section">
-        <div class="tab-buttons">
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-card-head">
+                <i class="bi bi-file-earmark-text"></i>
+                <h3>Revenue Certificates</h3>
+            </div>
+            <ul class="service-list">
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Community Certificate</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Income Certificate</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Nativity Certificate</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> First Graduate Certificate</a></li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="service-card-head">
+                <i class="bi bi-people"></i>
+                <h3>Welfare Schemes</h3>
+            </div>
+            <ul class="service-list">
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Old Age Pension (OAP)</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Marriage Assistance Scheme</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Destitute Widow Pension</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Differently Abled Aid</a></li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="service-card-head">
+                <i class="bi bi-credit-card"></i>
+                <h3>Utility &amp; Bill Payments</h3>
+            </div>
+            <ul class="service-list">
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> TNEB Electricity Bill</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Metro Water &amp; Property Tax</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Traffic E-Challan Payment</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Municipal Fee Collection</a></li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="service-card-head">
+                <i class="bi bi-map"></i>
+                <h3>Land Records</h3>
+            </div>
+            <ul class="service-list">
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Patta / Chitta Extract</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> FMB Sketch Download</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Patta Transfer Application</a></li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="service-card-head">
+                <i class="bi bi-card-checklist"></i>
+                <h3>Civil Supplies / Ration</h3>
+            </div>
+            <ul class="service-list">
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> New Smart Ration Card</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Add / Remove Family Member</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Address Change Request</a></li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="service-card-head">
+                <i class="bi bi-award"></i>
+                <h3>Licenses &amp; Permits</h3>
+            </div>
+            <ul class="service-list">
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> MSME / Udyam Registration</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> FSSAI Food License</a></li>
+                <li><a href="${createLink(controller: 'auth', action: 'login')}"><i class="bi bi-chevron-right"></i> Trade &amp; Shop Act License</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Two-Column Updates & Schedule Section -->
+<section class="container split-section" id="updates">
+    <div class="panel-card">
+        <div class="tab-bar">
             <button class="tab-btn active" onclick="switchTab('circulars', this)">Latest Circulars</button>
-            <button class="tab-btn" onclick="switchTab('notifications', this)">Service Notifications</button>
+            <button class="tab-btn" onclick="switchTab('notifications', this)">Notifications</button>
             <button class="tab-btn" onclick="switchTab('tenders', this)">G.O.s &amp; Tenders</button>
         </div>
 
-        <div id="tab-circulars" class="tab-panel active">
-            <table class="updates-table">
-                <thead>
-                    <tr>
-                        <th style="width: 60px;">S.No</th>
-                        <th>Circular / Update Description</th>
-                        <th style="width: 170px;">Date</th>
-                        <th style="width: 100px;">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Revised guidelines for E-Sevai Shop Owner onboarding &amp; OTP verification</td>
-                        <td>02-12-2026</td>
-                        <td><a href="${createLink(controller: 'user', action: 'register')}" class="view-pdf-btn">View</a></td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Mandatory 5-minute inactivity session timeout enabled for all operator accounts</td>
-                        <td>28-11-2026</td>
-                        <td><a href="${createLink(controller: 'auth', action: 'login')}" class="view-pdf-btn">View</a></td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Updated service charge &amp; GST mapping for Revenue Certificates</td>
-                        <td>20-11-2026</td>
-                        <td><a href="#services-section" class="view-pdf-btn">View</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div id="tab-notifications" class="tab-panel">
-            <table class="updates-table">
-                <thead>
-                    <tr>
-                        <th style="width: 60px;">S.No</th>
-                        <th>Notification Title</th>
-                        <th style="width: 170px;">Published On</th>
-                        <th style="width: 100px;">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Special camp for First Graduate &amp; Income Certificates across all districts</td>
-                        <td>01-12-2026</td>
-                        <td><a href="${createLink(controller: 'auth', action: 'login')}" class="view-pdf-btn">Details</a></td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Scheduled maintenance window for payment gateway reconciliation</td>
-                        <td>25-11-2026</td>
-                        <td><a href="${createLink(controller: 'auth', action: 'login')}" class="view-pdf-btn">Details</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div id="tab-tenders" class="tab-panel">
-            <table class="updates-table">
-                <thead>
-                    <tr>
-                        <th style="width: 60px;">S.No</th>
-                        <th>G.O. / Tender Reference</th>
-                        <th style="width: 170px;">Last Date &amp; Time</th>
-                        <th style="width: 100px;">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>G.O. (Ms) No. 142 - Expansion of E-Sevai Maiyam Centers in Rural Taluks</td>
-                        <td>15-12-2026 05:00 PM</td>
-                        <td><a href="${createLink(controller: 'user', action: 'register')}" class="view-pdf-btn">Apply</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-</main>
-
-<!-- 7. Full-Bleed Multi-Column Footer -->
-<footer class="foot-bg">
-    <div class="container-1002">
-        <div class="footer-top-grid">
-            <div>
-                <h4 class="footer-heading">Citizen Services &amp; Portals :</h4>
-                <div class="footer-links-2col">
-                    <a href="${createLink(controller: 'auth', action: 'login')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Revenue Certificates</a>
-                    <a href="${createLink(controller: 'auth', action: 'login')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Welfare Schemes</a>
-                    <a href="${createLink(controller: 'auth', action: 'login')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Land Records (Patta/Chitta)</a>
-                    <a href="${createLink(controller: 'auth', action: 'login')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Civil Supplies / Ration</a>
-                    <a href="${createLink(controller: 'user', action: 'register')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> E-Sevai Shop Onboarding</a>
-                    <a href="${createLink(controller: 'auth', action: 'login')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Operator / Employee Login</a>
+        <div id="tab-circulars" class="tab-content active">
+            <div class="notice-item">
+                <div>
+                    <div class="notice-title">Revised guidelines for E-Sevai Shop Owner onboarding &amp; OTP verification</div>
+                    <div class="notice-date">Published: 02 Dec 2026</div>
                 </div>
+                <a href="${createLink(controller: 'user', action: 'register')}" class="notice-tag">Apply</a>
             </div>
-
-            <div>
-                <h4 class="footer-heading">Information :</h4>
-                <div style="display: flex; flex-direction: column; gap: 4px;">
-                    <a href="${createLink(uri: '/')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Home</a>
-                    <a href="${createLink(controller: 'home', action: 'about')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> About E-Sevai</a>
-                    <a href="${createLink(controller: 'home', action: 'contact')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Contact &amp; Helpline</a>
-                    <a href="${createLink(controller: 'auth', action: 'forgotPassword')}" class="footer-link"><i class="bi bi-diamond-fill" style="font-size: 8px;"></i> Forgot Password</a>
+            <div class="notice-item">
+                <div>
+                    <div class="notice-title">Mandatory 5-minute inactivity session timeout enabled for all operator accounts</div>
+                    <div class="notice-date">Published: 28 Nov 2026</div>
                 </div>
+                <a href="${createLink(controller: 'auth', action: 'login')}" class="notice-tag">Security</a>
+            </div>
+            <div class="notice-item">
+                <div>
+                    <div class="notice-title">Updated service charge &amp; GST mapping for Revenue Certificates</div>
+                    <div class="notice-date">Published: 20 Nov 2026</div>
+                </div>
+                <span class="notice-tag">Circular</span>
             </div>
         </div>
 
-        <div class="footer-mid-row">
+        <div id="tab-notifications" class="tab-content">
+            <div class="notice-item">
+                <div>
+                    <div class="notice-title">Special camp for First Graduate &amp; Income Certificates across all districts</div>
+                    <div class="notice-date">Published: 01 Dec 2026</div>
+                </div>
+                <span class="notice-tag">Camp</span>
+            </div>
+            <div class="notice-item">
+                <div>
+                    <div class="notice-title">Scheduled maintenance window for payment gateway reconciliation</div>
+                    <div class="notice-date">Published: 25 Nov 2026</div>
+                </div>
+                <span class="notice-tag">Notice</span>
+            </div>
+        </div>
+
+        <div id="tab-tenders" class="tab-content">
+            <div class="notice-item">
+                <div>
+                    <div class="notice-title">G.O. (Ms) No. 142 - Expansion of E-Sevai Maiyam Centers in Rural Taluks</div>
+                    <div class="notice-date">Last Date: 15 Dec 2026, 05:00 PM</div>
+                </div>
+                <a href="${createLink(controller: 'user', action: 'register')}" class="notice-tag">Open</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-card schedule-card">
+        <h3><i class="bi bi-calendar2-week" style="color: var(--teal-600);"></i> Counter Schedules</h3>
+        <div class="schedule-item">
+            <span class="schedule-time">09:30 AM</span>
+            <span>Center Opening &amp; Sync</span>
+        </div>
+        <div class="schedule-item">
+            <span class="schedule-time">10:00 AM</span>
+            <span>Certificate Filing</span>
+        </div>
+        <div class="schedule-item">
+            <span class="schedule-time">02:00 PM</span>
+            <span>Welfare &amp; Land Camp</span>
+        </div>
+        <div class="schedule-item">
+            <span class="schedule-time">05:30 PM</span>
+            <span>Payment Reconciliation</span>
+        </div>
+    </div>
+</section>
+
+<!-- 7. Modern Dark Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4>E-Sevai Portal</h4>
+                <p>An integrated digital platform connecting citizens, E-Sevai Maiyam shop owners, and administrators for seamless public service delivery.</p>
+            </div>
+            <div>
+                <h4>Citizen Services</h4>
+                <ul class="footer-links">
+                    <li><a href="${createLink(controller: 'auth', action: 'login')}">Revenue Certificates</a></li>
+                    <li><a href="${createLink(controller: 'auth', action: 'login')}">Welfare Schemes</a></li>
+                    <li><a href="${createLink(controller: 'auth', action: 'login')}">Land Records</a></li>
+                    <li><a href="${createLink(controller: 'auth', action: 'login')}">Utility Payments</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Portal Access</h4>
+                <ul class="footer-links">
+                    <li><a href="${createLink(controller: 'auth', action: 'login')}">Admin / Owner Login</a></li>
+                    <li><a href="${createLink(controller: 'user', action: 'register')}">Register E-Sevai Shop</a></li>
+                    <li><a href="${createLink(controller: 'auth', action: 'forgotPassword')}">Forgot Password</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="${createLink(controller: 'home', action: 'about')}">About Portal</a></li>
+                    <li><a href="${createLink(controller: 'home', action: 'contact')}">Contact Us</a></li>
+                    <li>Helpline: 1800-425-1333</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
             <span>&copy; ${new java.text.SimpleDateFormat('yyyy').format(new Date())} E-Sevai Citizen Services Portal. All Rights Reserved.</span>
-            <span>Best viewed in Chrome, Edge &amp; Firefox (1024x768 and above)</span>
-        </div>
-
-        <div class="footer-bottom-row">
-            <span class="visitor-pill">Total Visitors : 1,248,930</span>
-            <span class="visitor-pill">Today's Visitors : 3,412</span>
+            <span>Best viewed in Chrome, Edge &amp; Firefox</span>
         </div>
     </div>
 </footer>
 
-<!-- Floating Feedback Tab & Scroll-To-Top -->
-<a href="${createLink(controller: 'home', action: 'contact')}" class="floating-feedback">Feedback</a>
-<button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" title="Back to Top">
-    <i class="bi bi-arrow-up"></i>
-</button>
-
 <script>
     var currentSlide = 0;
-    var slides = document.querySelectorAll('#heroSlider .slide');
-    var dots = document.querySelectorAll('#heroSlider .slider-dot');
+    var slides = document.querySelectorAll('#heroSlider .hero-slide');
+    var dots = document.querySelectorAll('#heroSlider .dot-btn');
 
     function showSlide(index) {
         if (index >= slides.length) currentSlide = 0;
@@ -1183,7 +1053,7 @@
     }, 5000);
 
     function switchTab(tabId, btn) {
-        var panels = document.querySelectorAll('.tab-panel');
+        var panels = document.querySelectorAll('.tab-content');
         var buttons = document.querySelectorAll('.tab-btn');
         for (var i = 0; i < panels.length; i++) {
             panels[i].classList.remove('active');
