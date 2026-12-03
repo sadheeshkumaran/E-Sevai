@@ -1,0 +1,135 @@
+info:
+    app:
+        name: '@info.app.name@'
+        version: '@info.app.version@'
+        grailsVersion: '@info.app.grailsVersion@'
+spring:
+    main:
+        banner-mode: 'off'
+    groovy:
+        template:
+            check-template-location: false
+
+server:
+    port: 8080
+
+grails:
+    profile: web
+    codegen:
+        defaultPackage: esevai
+    gorm:
+        reactor:
+            events: false
+    views:
+        gsp:
+            encoding: UTF-8
+            htmlcodec: xml
+            codecs:
+                expression: html
+                scriptlet: html
+                taglib: none
+                staticparts: none
+
+    plugin:
+        springsecurity:
+            rejectIfNoRule: false
+            fii:
+                rejectPublicInvocations: false
+            userLookup:
+                userDomainClassName: 'com.esevai.User'
+                authorityJoinClassName: 'com.esevai.UserRole'
+                usernamePropertyName: 'username'
+                passwordPropertyName: 'passwordHash'
+            authority:
+                className: 'com.esevai.Role'
+                nameField: 'name'
+            controllerAnnotations:
+                staticRules:
+                    - pattern: '/'
+                      access: ['permitAll']
+                    - pattern: '/dashboard/**'
+                      access: ['permitAll']
+                    - pattern: '/error'
+                      access: ['permitAll']
+                    - pattern: '/notFound'
+                      access: ['permitAll']
+                    - pattern: '/login/**'
+                      access: ['permitAll']
+                    - pattern: '/logout/**'
+                      access: ['permitAll']
+                    - pattern: '/auth/**'
+                      access: ['permitAll']
+                    - pattern: '/forgot-password/**'
+                      access: ['permitAll']
+                    - pattern: '/verify-otp/**'
+                      access: ['permitAll']
+                    - pattern: '/set-password/**'
+                      access: ['permitAll']
+                    - pattern: '/register/**'
+                      access: ['permitAll']
+                    - pattern: '/user/**'
+                      access: ['permitAll']
+                    - pattern: '/assets/**'
+                      access: ['permitAll']
+                    - pattern: '/**/js/**'
+                      access: ['permitAll']
+                    - pattern: '/**/css/**'
+                      access: ['permitAll']
+                    - pattern: '/**/images/**'
+                      access: ['permitAll']
+                    - pattern: '/**/favicon.ico'
+                      access: ['permitAll']
+
+---
+hibernate:
+    cache:
+        queries: false
+        use_second_level_cache: false
+        use_query_cache: false
+
+dataSource:
+    pooled: true
+    jmxExport: true
+
+environments:
+    development:
+        dataSource:
+            dbCreate: update
+            driverClassName: com.mysql.cj.jdbc.Driver
+            dialect: org.hibernate.dialect.MySQL8Dialect
+            username: ${DB_USER:root}
+            password: ${DB_PASSWORD:root}
+            url: 'jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:esevai_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+            properties:
+                jmxEnabled: true
+                initialSize: 5
+                maxActive: 50
+                minIdle: 5
+                maxIdle: 25
+                maxWait: 10000
+                testOnBorrow: true
+                testWhileIdle: true
+
+    test:
+        dataSource:
+            dbCreate: update
+            driverClassName: org.h2.Driver
+            username: sa
+            password: ''
+            url: 'jdbc:h2:mem:esevaiTest;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000'
+
+    production:
+        dataSource:
+            dbCreate: none
+            driverClassName: com.mysql.cj.jdbc.Driver
+            dialect: org.hibernate.dialect.MySQL8Dialect
+            username: ${DB_USER:root}
+            password: ${DB_PASSWORD:root}
+            url: 'jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:esevai_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+            properties:
+                jmxEnabled: true
+                initialSize: 5
+                maxActive: 50
+                minIdle: 5
+                maxIdle: 25
+                maxWait: 10000

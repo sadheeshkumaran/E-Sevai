@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta name="layout" content="main"/>
+    <title>Create User | E-Sevai Portal</title>
+</head>
+<body>
+<div class="split-page-wrap" style="padding: 16px 20px 40px;">
+    <!-- Top Back Navigation -->
+    <div style="max-width: 650px; width: 100%; margin: 0 auto 10px;">
+        <a href="${createLink(uri: '/dashboard')}" class="subpage-back-btn">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div style="max-width: 650px; width: 100%; margin: 0 auto; background: #0c1e38; padding: 36px; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); border: 1px solid #16325c;">
+        <h2 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 0 0 18px;">Create User</h2>
+
+        <g:form controller="user" action="save" method="POST">
+            <label class="field-label" style="color: #cbd5e1;">Username *</label>
+            <div class="custom-input-group no-left-icon">
+                <input type="text" name="username" required maxlength="100" value="${formData?.username ?: ''}"/>
+            </div>
+
+            <label class="field-label" style="color: #cbd5e1;">Initial Password *</label>
+            <div class="custom-input-group no-left-icon">
+                <input type="password" name="password" minlength="8" required autocomplete="new-password"/>
+            </div>
+
+            <label class="field-label" style="color: #cbd5e1;">Full Name *</label>
+            <div class="custom-input-group no-left-icon">
+                <input type="text" name="fullName" required maxlength="150" value="${formData?.fullName ?: ''}"/>
+            </div>
+
+            <label class="field-label" style="color: #cbd5e1;">Email</label>
+            <div class="custom-input-group no-left-icon">
+                <input type="email" name="email" maxlength="150" value="${formData?.email ?: ''}"/>
+            </div>
+
+            <label class="field-label" style="color: #cbd5e1;">Mobile</label>
+            <div class="custom-input-group no-left-icon">
+                <input type="text" name="mobile" maxlength="20" value="${formData?.mobile ?: ''}"/>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+                <g:link action="index" class="btn-form-reset" style="padding: 10px 18px;">Cancel</g:link>
+                <button type="submit" class="btn-nav-primary" style="padding: 10px 20px;">Save User</button>
+            </div>
+        </g:form>
+    </div>
+</div>
+</body>
+</html>
+
